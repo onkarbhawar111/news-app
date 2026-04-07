@@ -12,23 +12,28 @@ const HomePage = ({category}) => {
   // const selectedArticles = articles.slice(startIndex, startIndex + pageSize)
   useEffect(() => {
     async function fetchData() {
+      // ✅ After
       const result = await axios.get(
-        `https://newsapi.org/v2/top-headlines?country=us&apiKey=e2c9cb87e5854849a3b4bc8f391e8faf&pageSize=${pageSize}&page=${page}&category=${category}`,
+        `/api/news?category=${category}&page=${page}&pageSize=${pageSize}`
       );
       setArticles(result.data.articles);
-      setTotalPages(result.data.articles.length)
+      setTotalPages(Math.ceil(result.data.totalResults/pageSize))
     }
 
     fetchData();
   }, [page, pageSize, category]);
 
+  useEffect(() => {
+    setPage(1);
+  }, [category]);
+
   return (
     <div>
       {/* PAGINATION */}
-      <div class="btn-group" role="group" aria-label="Basic example">
-        <button disabled={page <= 1} onClick={()=>setPage(page-1)} type="button" class="btn btn-primary">Prev</button>
-        <button type="button" class="btn btn-primary">Page: {page}</button>
-        <button disabled={page >= totalPages} onClick={()=>setPage(page+1)} type="button" class="btn btn-primary">Next</button>
+      <div className="btn-group" role="group" aria-label="Basic example">
+        <button disabled={page <= 1} onClick={()=>setPage(page-1)} type="button" className="btn btn-primary">Prev</button>
+        <button type="button" className="btn btn-primary">Page: {page}</button>
+        <button disabled={page >= totalPages} onClick={()=>setPage(page+1)} type="button" className="btn btn-primary">Next</button>
       </div>
 
       {articles.map((article, index) => {
