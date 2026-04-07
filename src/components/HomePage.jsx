@@ -17,8 +17,9 @@ const HomePage = ({category}) => {
         `/api/news?category=${category}&page=${page}&pageSize=${pageSize}`
       );
       console.log("API Response:", result.data); // 👈 Add this
-      setArticles(result.data.articles);
-      setTotalPages(Math.ceil(result.data.totalResults/pageSize))
+          // ✅ After
+    setArticles(result.data.articles || []);
+    setTotalPages(Math.ceil((result.data.totalResults || 0) / pageSize));
     }
 
     fetchData();
@@ -37,7 +38,7 @@ const HomePage = ({category}) => {
         <button disabled={page >= totalPages} onClick={()=>setPage(page+1)} type="button" className="btn btn-primary">Next</button>
       </div>
 
-      {articles.map((article, index) => {
+      {(articles || []).map((article, index) => {
         return (
           <NewsCard
             key={index}
