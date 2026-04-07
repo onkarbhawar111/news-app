@@ -16,6 +16,7 @@ const HomePage = ({category}) => {
       const result = await axios.get(
         `/api/news?category=${category}&page=${page}&pageSize=${pageSize}`
       );
+      console.log("API Response:", result.data); // 👈 Add this
       setArticles(result.data.articles);
       setTotalPages(Math.ceil(result.data.totalResults/pageSize))
     }
